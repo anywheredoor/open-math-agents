@@ -1,0 +1,16 @@
+Exploratory floating-point scan. Positive-axis sign-change brackets.
+Convolution mesh 40 nodes per unit. Unsmooth kernel, u coordinate [(1.65, 1.7), (5.0, 5.05), (5.95, 6.0), (8.95, 9.0), (14.0, 14.05), (18.85, 18.9)]
+Gaussian time 1 scaled w coordinate [(1.0312, 1.0625), (4.5, 4.5312), (7.1875, 7.2188)]
+Gaussian time 4 scaled w coordinate [(0.7188, 0.75), (2.3125, 2.3438), (3.9062, 3.9375), (5.5, 5.5312)]
+Gaussian time 16 scaled w coordinate [(0.4688, 0.5), (1.5, 1.5312), (2.5312, 2.5625), (3.7188, 3.75)]
+Gaussian time 64 scaled w coordinate [(0.4062, 0.4375), (1.2188, 1.25), (2.125, 2.1562), (3.125, 3.1562)]
+Gaussian time 256 scaled w coordinate [(0.375, 0.4062), (1.1562, 1.1875), (2.0, 2.0312), (2.9688, 3.0)]
+Gaussian time 1024 scaled w coordinate [(0.375, 0.4062), (1.1562, 1.1875), (1.9688, 2.0), (2.9375, 2.9688)]
+Convolution mesh 80 nodes per unit. Unsmooth kernel, u coordinate [(1.675, 1.7), (5.0, 5.025), (5.95, 5.975), (8.95, 8.975), (14.025, 14.05), (18.85, 18.875)]
+Gaussian time 1 scaled w coordinate [(1.0312, 1.0625), (4.5, 4.5312), (7.1875, 7.2188)]
+Gaussian time 4 scaled w coordinate [(0.7188, 0.75), (2.3125, 2.3438), (3.9062, 3.9375), (5.5, 5.5312)]
+Gaussian time 16 scaled w coordinate [(0.4688, 0.5), (1.5, 1.5312), (2.5312, 2.5625), (3.7188, 3.75)]
+Gaussian time 64 scaled w coordinate [(0.4062, 0.4375), (1.2188, 1.25), (2.125, 2.1562), (3.125, 3.1562)]
+Gaussian time 256 scaled w coordinate [(0.375, 0.4062), (1.1562, 1.1875), (2.0, 2.0312), (2.9688, 3.0)]
+Gaussian time 1024 scaled w coordinate [(0.375, 0.4062), (1.1562, 1.1875), (1.9688, 2.0), (2.9375, 2.9688)]
+0

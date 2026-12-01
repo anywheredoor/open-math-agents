@@ -1,0 +1,6 @@
+control row terms [(1, 2), (2, 1), (9, -1), (10, -2)]
+reweighted control row [32, -232, -232, -304, 1128, -424, -176, -384, 80]
+57715 coefficient index 1 37 wild exponent 21 coefficient 5896 shifts 1840 sum 9952 trace 2 mod9 2
+normalized nontrivial-character row [0, -15176, -10824, -4648, -21064, -6384, -11512, -18232, -10424]
+145 coefficient index 2 37 wild exponent 21 coefficient 200 shifts 112 sum -512 trace -2 mod9 7
+normalized nontrivial-character row [0, -264, -264, -336, 1096, -456, -208, -416, 48]

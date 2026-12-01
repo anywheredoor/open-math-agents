@@ -1,0 +1,33 @@
+# The Kolyvagin system for the genus-character branch
+
+Let \(d=57715\), \(p=13\), \(F=\mathbb Q(\sqrt{-37d})\), \(M=F(\sqrt{-d})\), and let \(\chi\) be the nontrivial character of \(M/F\). The elliptic curves \(E_1:y^2=x^3-x\) and \(E_d:y^2=x^3-d^2x\) are isomorphic over \(M\) by the quadratic twisting map. The Heegner points are constructed on \(X_0(32)\) for \(E_1\). The Selmer groups used for the index bound are those of \(E_d/F\). [Genus character and companion](congruent-heegner-transport-57715.md)
+
+## Norm relations after twisting
+
+Write \(H_c\) for a ring class field of conductor \(c\), \(F_k\) for the \(k\)-th anticyclotomic layer, and \(P_c\in E_1(H_c)\) for the image of a compatible Heegner point of conductor \(c\). Each \(H_c\) contains \(M\), since \(M/F\) is unramified and \(M\subseteq H_1\). Let \(\iota:E_1\to E_d\) be an isomorphism over \(M\), and let \(\alpha\) be the \(p\)-adic unit root of the ordinary polynomial for \(E_1\) at \(p\). For \(n\) squarefree supported on the Kolyvagin primes away from \(2pD_F\), define
+\[
+Q_k[n]=\epsilon(n)\,\iota\!\left(\alpha^{-m}
+  \operatorname{Tr}_{H_{np^m}/H_nF_k}
+          (P_{np^m}-\alpha^{-1}P_{np^{m-1}})\right),
+\qquad
+\epsilon(n)=\prod_{\ell\mid n}\chi_{-d}(\ell).
+\]
+Here \(m\) is sufficiently large and \(\iota\) acts on the \(p\)-adic completion. The standard ordinary recurrence for \(m\ge2\) makes the definition independent of \(m\) once \(H_nF_k\subseteq H_{np^m}\) and makes the family norm compatible in \(k\). The isomorphism commutes with traces to \(H_nF_k\), whose Galois groups fix \(M\). At \(n=1\), tracing once more to \(F_k\) gives the genus-weighted trace on \(E_1\) followed by \(\iota\). [Ordinary regularization](https://web.math.ucsb.edu/~castella/CM-Q.pdf#page=5)
+
+For an inert Kolyvagin prime \(\ell\), adjoining conductor \(\ell\) gives
+\[
+\operatorname{Tr}_{H_{n\ell}F_k/H_nF_k}Q_k[n\ell]=a_\ell(E_d)\,Q_k[n].
+\]
+This follows by applying the distribution relation for \(E_1\) at a common \(p\)-power conductor, then using \(a_\ell(E_d)=\chi_{-d}(\ell)a_\ell(E_1)\). At a residue prime above \(\ell\), the original reduction relation uses \(\operatorname{Fr}_{\ell,E_1}\). Conjugating it by \(\iota\) gives \(\chi_{-d}(\ell)\operatorname{Fr}_{\ell,E_d}\). The factor \(\epsilon(n\ell)/\epsilon(n)\) removes precisely that sign. The reduction relation survives regularization and trace, since the relative \(p\)-power trace groups at \(n\) and \(n\ell\) are identified by restriction. Thus the two input relations in Howard's derivative construction use the actual \(a_\ell\) and Frobenius of \(E_d\), including when the twist is nonsplit at \(\ell\). [Howard's derivative construction, §2.3](https://arxiv.org/pdf/1202.6340#page=29)
+
+## Hypotheses for the index bound
+
+The proof of Howard's Theorem 2.2.10 uses hypotheses H.0–H.5 on the specialized rank-two representation, plus the norm and reduction relations in the construction. For this branch the residual representation of \(E_d\) is absolutely irreducible over \(F\) because inertia distinguishes the two CM lines and \(F\ne\mathbb Q(i)\). Local inertia above the two 13-adic primes of the CM field gives the two diagonal matrices with entries \((-1,1)\) and \((1,-1)\). Their product is the scalar \(-1\). The scalar persists in the image over \(F_\infty\), since its quotient in the image over \(F\) would have order dividing two in a pro-13 group. Its action is central and has determinant one, so Sah's lemma gives H.2 for \(F_\infty(E_d[p^\infty])/F\). Absolute irreducibility also rules out \(E_d[p]\) over any abelian extension of \(F\): nonzero invariants of the commutator subgroup would force the entire representation to factor through an abelian group.
+
+The propagated ordinary and unramified local conditions are the ones in Howard's Proposition 2.1.3. The Weil pairing with conjugation gives H.4, and complex conjugation on a rational elliptic curve supplies the two eigenspaces and stable Kummer conditions in H.5. At primes dividing \(d\), \(E_d/F\) has good reduction, since it is an unramified quadratic twist of \(E_1/F\) there. At 2 the usual Kummer condition is unramified at \(p=13\); the prime 2 splits in \(F\) and its two places are finitely decomposed in \(F_\infty\). At 13 both places are split, totally ramified in the tower and nonanomalous for \(E_d\). This is the local input to the descent in Howard's Lemma 2.3.4. The derivative operators and the finite–singular comparison in §2.3 therefore apply to the \(Q_k[n]\). The leading class \(\kappa_\infty\) is the ordinary \(\chi\)-trace described above. If its first-layer cubic weighted reduction is nonzero, that already proves \(\kappa_\infty\ne0\); alternatively Cornut–Vatsal Theorem 1.5 supplies nonvanishing in the fixed tame-character branch. [Howard's H.0–H.5 and Theorem 2.2.10](https://arxiv.org/pdf/1202.6340#page=26) · [Fixed tame-character nonvanishing](https://webusers.imj-prg.fr/~christophe.cornut/papers/part1.pdf#page=7)
+
+## Consequence for the cubic order
+
+The Mordell–Weil ranks over \(F\) in the two conjugation eigenspaces are \(4\) and \(1\), with finite \(13\)-primary Tate–Shafarevich groups. The latter assertion uses the previously checked rational \(13\)-adic packet for \(E_d\) and the directed analytic rank-one certificate for \(E_{37}\). After specializing at rational anticyclotomic augmentation, the ordinary Selmer complex has a minimal \(5\times5\) differential; the degree-one part is the anticyclotomic height Bockstein. Conjugation makes it pair the plus space with the minus line, so its rank is at most two. The rank-one assertion in Howard's theorem leaves four torsion elementary divisors, at least two with exponent at least two. Thus the ordinary torsion characteristic series has augmentation order at least six. Howard's divisibility bounds that order above by twice the index order of \(\kappa_\infty\), giving \(e\ge3\). [Prior characteristic-length argument](congruent-heegner-cross-heights-57715.md)
+
+The integral augmentation specialization has torsion-free \(H^1\) because the Tate–Shafarevich groups in question have zero Tate modules. Successive application of the kernel-of-specialization sequence gives \(\kappa_\infty=V^3 z_\infty\) integrally. In the first layer \(D_3V^3=-\operatorname{Norm}\bmod13\); the conductor-13 term of the ordinary regularization is killed by the cubic weights. Consequently a nonzero full cubic moment over the conductor-169 ring classes at any good detector prime proves \(z_0\ne0\bmod13\), hence \(e=3\). This conclusion concerns the anticyclotomic Heegner class. The complex value \(L''(E_d,1)\) still requires a separate argument. [Integral first-layer extraction](congruent-heegner-first-layer-57715.md)

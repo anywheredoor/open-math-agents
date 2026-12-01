@@ -1,0 +1,12 @@
+d=11543 p=5 a_p=2 depth=0 conductor=5
+raw buckets: 0
+d=57715 p=5 a_p=0 depth=0 conductor=5
+raw buckets: 0
+d=11543 p=5 a_p=2 depth=1 conductor=25
+raw buckets: -320 -320 480 480 -320
+d=57715 p=5 a_p=0 depth=1 conductor=25
+raw buckets: -1600 0 800 800 0
+d=11543 p=5 a_p=2 depth=2 conductor=125
+raw buckets: -904 -888 3128 -1616 -664 176 -664 -1616 3128 -888 -904 1808 128 -1088 1472 496 -2368 408 408 -2368 496 1472 -1088 128 1808
+d=57715 p=5 a_p=0 depth=2 conductor=125
+raw buckets: 1080 1368 -3240 3936 1816 -2800 1816 3936 -3240 1368 1080 -3616 -3248 5024 -4400 320 4832 -2472 -2472 4832 320 -4400 5024 -3248 -3616
