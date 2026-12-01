@@ -1,0 +1,22 @@
+--- a/Breakdown/Uniqueness/RegEmbedAux.lean
++++ b/Breakdown/Uniqueness/RegEmbedAux.lean
+@@ -78,13 +78,16 @@
+   have hd := Real.hasFDerivAt_fourier h0' h1' x
+   rw [e1]
+   refine ⟨hd.differentiableAt.hasFDerivAt, ?_⟩
+-  have hint : Integrable (fun v : Space => 𝐞 (-inner ℝ v x) •
+-      VectorFourier.fourierSMulRight (innerSL ℝ) (fun v => g (-v)) v) volume := by
+-    rw [Real.fourierIntegral_convergent_iff]
++  let H := fun v : Space => VectorFourier.fourierSMulRight (innerSL ℝ) (fun v => g (-v)) v
++  have hH : Integrable H volume := by
+     refine (h1'.const_mul (2 * π * ‖(innerSL ℝ : Space →L[ℝ] Space →L[ℝ] ℝ)‖)).mono'
+       h0'.1.fourierSMulRight (Eventually.of_forall fun v => ?_)
+     have := VectorFourier.norm_fourierSMulRight_le (innerSL ℝ) (fun v => g (-v)) v
++    unfold H
+     linarith
++  have hint : Integrable (fun v : Space => 𝐞 (-inner ℝ v x) •
++      VectorFourier.fourierSMulRight (innerSL ℝ) (fun v => g (-v)) v) volume :=
++    (Real.fourierIntegral_convergent_iff (μ := volume) (f := H) x).2 hH
+   rw [hd.fderiv, Real.fourier_eq, ContinuousLinearMap.integral_apply hint, Real.fourierInv_eq,
+     ← integral_neg_eq_self]
+   refine integral_congr_ae (Eventually.of_forall fun v => ?_)
