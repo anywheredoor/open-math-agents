@@ -67,6 +67,33 @@ theorem card_le_continuum_of_tailColoring {T I : Type} [LinearOrder T] [LinearOr
     (lt_trichotomy i j).resolve_left (fun hij ↦ separates hij h) |>.resolve_right
       (fun hji ↦ separates hji h.symm))
 
+/-- The graph is uncountably chromatic whenever the powersets of the initial
+segments have size at most continuum and the full powerset has larger size.
+Encode each initial segment of a subset as a real to get a tail-different family. -/
+theorem no_tailColoring_of_power_jump {T : Type} [LinearOrder T]
+    (initial : ∀ t : T, #(Set (Set.Iic t)) ≤ #(Set ℕ))
+    (global : #(Set ℕ) < #(Set T)) :
+    ¬ Nonempty ((graph T).Coloring ℕ) := by
+  intro ⟨color⟩
+  let J := (#(Set T)).ord.ToType
+  let encodeInitial (t : T) : Set (Set.Iic t) ↪ Set ℕ :=
+    Classical.choice ((Cardinal.le_def _ _).mp (initial t))
+  let decodeIndex : J ↪ Set T :=
+    Classical.choice ((Cardinal.le_def _ _).mp (by simp [J]))
+  let family (j : J) (t : T) : Set ℕ :=
+    encodeInitial t {s : Set.Iic t | (s : T) ∈ decodeIndex j}
+  have differs {i j : J} (hij : i < j) :
+      ∃ t : T, ∀ s ≥ t, family i s ≠ family j s := by
+    have unequal : decodeIndex i ≠ decodeIndex j :=
+      fun h ↦ hij.ne (decodeIndex.injective h)
+    have hn : ¬ ∀ t : T, t ∈ decodeIndex i ↔ t ∈ decodeIndex j :=
+      fun h ↦ unequal (Set.ext h)
+    obtain ⟨t, ht⟩ := not_forall.mp hn
+    refine ⟨t, fun s hs he ↦ ht ?_⟩
+    exact Set.ext_iff.mp ((encodeInitial s).injective he) ⟨t, hs⟩
+  have h := card_le_continuum_of_tailColoring family (fun {_ _} hij ↦ differs hij) color
+  exact global.not_ge (by simpa [J] using h)
+
 private abbrev Continuum : Cardinal := #(Set ℕ)
 private abbrev Coord := Continuum.ord.ToType
 private abbrev Index := (Order.succ Continuum).ord.ToType
@@ -141,6 +168,64 @@ theorem no_tailColoring_at_continuum :
   rw [mk_ord_toType] at h
   exact (Order.lt_succ Continuum).not_ge h
 
+/-- A countable cover of the positive sets by linked classes. Intersections of
+any two members of one class remain positive. -/
+def SigmaLinked {T : Type*} (I : Set (Set T)) : Prop :=
+  ∃ K : ℕ → Set (Set T), (⋃ n, K n) = Iᶜ ∧
+    ∀ n ⦃A B⦄, A ∈ K n → B ∈ K n → A ∩ B ∉ I
+
+/-- A proper countably complete ideal containing the bounded initial segments
+gives a countable coloring when its positive quotient is sigma-linked. -/
+theorem tailColoring_of_sigmaLinked {T : Type*} [LinearOrder T] (I : Set (Set T))
+    (proper : Set.univ ∉ I)
+    (downward : ∀ ⦃A B : Set T⦄, A ⊆ B → B ∈ I → A ∈ I)
+    (countableUnion : ∀ A : ℕ → Set T, (∀ n, A n ∈ I) → (⋃ n, A n) ∈ I)
+    (initialSegments : ∀ t : T, Set.Iio t ∈ I)
+    (linkedCover : SigmaLinked I) :
+    Nonempty ((graph T).Coloring ℕ) := by
+  classical
+  obtain ⟨K, covers, linked⟩ := linkedCover
+  let fiber (f : T → ℕ) (m : ℕ) := f ⁻¹' ({m} : Set ℕ)
+  have admissible (f : T → ℕ) : ∃ p : ℕ × ℕ, fiber f p.1 ∈ K p.2 := by
+    have hUnion : (⋃ m, fiber f m) = Set.univ := by
+      ext x
+      simp [fiber]
+    have somePositive : ∃ m, fiber f m ∉ I := by
+      by_contra! allSmall
+      exact proper (hUnion ▸ countableUnion (fiber f) allSmall)
+    obtain ⟨m, hm⟩ := somePositive
+    have hCovered : fiber f m ∈ ⋃ n, K n := covers.symm ▸ hm
+    obtain ⟨n, hn⟩ := Set.mem_iUnion.mp hCovered
+    exact ⟨(m, n), hn⟩
+  let pairColor (f : T → ℕ) : ℕ × ℕ := (admissible f).choose
+  refine ⟨SimpleGraph.Coloring.mk (fun f ↦ Encodable.encode (pairColor f)) ?_⟩
+  intro f g hfg hColor
+  have hPair : pairColor f = pairColor g := Encodable.encode_injective hColor
+  have hf : fiber f (pairColor f).1 ∈ K (pairColor f).2 := (admissible f).choose_spec
+  have hg : fiber g (pairColor f).1 ∈ K (pairColor f).2 := by
+    rw [hPair]
+    exact (admissible g).choose_spec
+  apply linked (pairColor f).2 hf hg
+  obtain ⟨t, ht⟩ := hfg
+  apply downward _ (initialSegments t)
+  intro s hs
+  change f s = (pairColor f).1 ∧ g s = (pairColor f).1 at hs
+  exact lt_of_not_ge fun hst ↦ ht s hst (hs.1.trans hs.2.symm)
+
+/-- At the continuum every proper countably complete uniform ideal fails the
+sigma-linked condition. This does not assume that such an ideal exists. -/
+theorem not_sigmaLinked_at_continuum (I : Set (Set Coord))
+    (proper : Set.univ ∉ I)
+    (downward : ∀ ⦃A B : Set Coord⦄, A ⊆ B → B ∈ I → A ∈ I)
+    (countableUnion : ∀ A : ℕ → Set Coord, (∀ n, A n ∈ I) → (⋃ n, A n) ∈ I)
+    (smallSets : ∀ A : Set Coord, #A < #Coord → A ∈ I) :
+    ¬ SigmaLinked I := by
+  intro linkedCover
+  apply no_tailColoring_at_continuum
+  refine tailColoring_of_sigmaLinked I proper downward countableUnion (fun t ↦ smallSets _ ?_)
+    linkedCover
+  exact Cardinal.mk_Iio_lt t (by simp [Ordinal.type_toType])
+
 open MeasureTheory
 open scoped ENNReal
 
@@ -201,3 +286,6 @@ end EHContinuum
 
 #print axioms EHContinuum.no_tailColoring_at_continuum
 #print axioms EHContinuum.probability_counterexample
+#print axioms EHContinuum.tailColoring_of_sigmaLinked
+#print axioms EHContinuum.not_sigmaLinked_at_continuum
+#print axioms EHContinuum.no_tailColoring_of_power_jump
