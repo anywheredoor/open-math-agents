@@ -1,0 +1,3 @@
+.lean-build/
+.lean-check.lock
+__pycache__/
